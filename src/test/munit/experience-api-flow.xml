@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="experience-api-flow.xml" />
+	<munit:test name="experience-api-flow-munitemployee-exp-api-06FlowTest" doc:id="27af8989-4224-490c-9abf-fc9084670f4a" description="Test">
+		<munit:behavior >
+			<munit-tools:mock-when doc:name="Mock when" doc:id="65efaf97-3df0-4ab3-ae82-49305bcd60d5" processor="http:request">
+				<munit-tools:with-attributes >
+					<munit-tools:with-attribute whereValue="15ea1e17-0fef-4f0c-82e0-71af4747d07f" attributeName="doc:id" />
+				</munit-tools:with-attributes>
+				<munit-tools:then-return >
+					<munit-tools:payload value="#['{&#10;  &quot;id&quot;: 101,&#10;  &quot;name&quot;: &quot;Bindu&quot;,&#10;  &quot;department&quot;: &quot;IT&quot;&#10;}']" mediaType="application/json" />
+				</munit-tools:then-return>
+			</munit-tools:mock-when>
+		</munit:behavior>
+		<munit:execution >
+			<flow-ref doc:name="Flow-ref to munitemployee-exp-api-06Flow" doc:id="d168f7b3-48a4-45f8-af07-7c25dd4c7adc" name="munitemployee-exp-api-06Flow"/>
+		</munit:execution>
+		<munit:validation >
+			<munit-tools:assert-that doc:name="Assert that" doc:id="27d30086-2703-4227-a0de-9ad25a8a90ba" expression="#[payload.name]" is='#[MunitTools::equalTo("Bindu")]'/>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

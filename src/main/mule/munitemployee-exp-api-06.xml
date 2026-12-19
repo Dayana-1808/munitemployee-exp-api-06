@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="4687f570-b494-4bae-96da-2b488146c61a" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_config" doc:name="HTTP Request config" doc:id="2b2df7b3-5f61-42dd-a4a9-17affe80d6b6" >
+		<http:request-connection host="localhost" port="8082" />
+	</http:request-config>
+	<flow name="munitemployee-exp-api-06Flow" doc:id="ac815096-604e-4983-af3d-2dc1fd685384" >
+		<http:listener doc:name="Listener" doc:id="26395b1f-7104-4699-9981-72cdd21a3562" config-ref="HTTP_Listener_config" path="/exp"/>
+		<http:request doc:name="Request" doc:id="15ea1e17-0fef-4f0c-82e0-71af4747d07f" config-ref="HTTP_Request_config" method="POST" path="/sys" sendBodyMode="ALWAYS"/>
+		<logger level="INFO" doc:name="Logger" doc:id="beb42ba0-ea8b-4e28-aa06-79c2f7e30fff" message="#[payload]"/>
+	</flow>
+</mule>
