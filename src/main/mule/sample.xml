@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	<flow name="sampleFlow" doc:id="949762a6-da4f-4251-8863-c5f9b5dcc763" >
+		<logger level="INFO" doc:name="Logger" doc:id="3af482b5-e760-4633-9391-bc59ab2b49b2" message="#[payload]"/>
+	</flow>
+</mule>
